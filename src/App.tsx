@@ -97,14 +97,21 @@ export default function App() {
         </div>
 
         {/* Desktop Button / Mobile Toggle */}
-        <div className="col-span-3 md:col-span-3 modular-block p-0 flex items-center justify-center">
+        <div className="col-span-3 md:col-span-3 modular-block p-0 flex items-center justify-center overflow-hidden">
           <motion.button 
             onClick={() => setIsModalOpen(true)}
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="hidden md:block w-full h-full bg-charcoal-brown text-white py-6 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-maroon transition-colors cursor-pointer"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            className="hidden md:flex w-full h-full bg-charcoal-brown text-white py-6 text-[10px] font-bold uppercase tracking-[0.2em] hover:bg-maroon transition-all cursor-pointer items-center justify-center gap-2 group relative overflow-hidden"
           >
-            Get Started
+            <span className="relative z-10">Get Started</span>
+            <ArrowRight className="w-3 h-3 relative z-10 group-hover:translate-x-1 transition-transform" />
+            <motion.div 
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"
+              style={{ skewX: -20 }}
+            />
           </motion.button>
           <button 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -173,36 +180,61 @@ export default function App() {
           <CinematicBackground />
           <div className="relative z-10">
             <motion.span 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 1.2, ease: [0.2, 0.65, 0.3, 0.9] }}
               className="text-white/80 text-[11px] font-bold tracking-[0.4em] uppercase mb-8 block"
             >
               Cinematic Precision
             </motion.span>
-            <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1, delay: 0.2 }}
-              className="text-5xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tight uppercase mb-16"
-            >
-              <span className="font-light block">We Build Brands</span>
-              <span className="font-black block text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]">Through Precision</span>
-            </motion.h1>
+            <h1 className="text-5xl md:text-8xl lg:text-9xl leading-[0.9] tracking-tight uppercase mb-16">
+              <motion.span 
+                initial={{ opacity: 0, y: 40, filter: "blur(20px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 1.2, delay: 0.1, ease: [0.2, 0.65, 0.3, 0.9] }}
+                className="font-light block"
+              >
+                We Build Brands
+              </motion.span>
+              <motion.span 
+                initial={{ opacity: 0, y: 40, filter: "blur(20px)" }}
+                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                transition={{ duration: 1.2, delay: 0.3, ease: [0.2, 0.65, 0.3, 0.9] }}
+                className="font-black block text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+              >
+                Through Precision
+              </motion.span>
+            </h1>
           </div>
         </div>
         <div className="col-span-12 lg:col-span-4 modular-block flex flex-col">
-          <div className="flex-1 p-12 flex flex-col justify-center items-center border-b border-charcoal-brown">
+          <div className="flex-1 p-12 flex flex-col justify-center items-center border-b border-charcoal-brown bg-white">
             <motion.button 
               onClick={() => setIsModalOpen(true)}
               initial={{ scale: 0.9, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="w-full bg-maroon text-white py-12 text-xs font-bold uppercase tracking-[0.3em] hover:bg-matte-black transition-all cursor-pointer shadow-xl"
+              animate={{ 
+                scale: 1, 
+                opacity: 1,
+                boxShadow: ["0px 0px 0px rgba(128, 0, 0, 0)", "0px 0px 20px rgba(128, 0, 0, 0.3)", "0px 0px 0px rgba(128, 0, 0, 0)"]
+              }}
+              transition={{ 
+                scale: { duration: 0.5, delay: 0.5 },
+                opacity: { duration: 0.5, delay: 0.5 },
+                boxShadow: { duration: 2, repeat: Infinity, ease: "easeInOut" }
+              }}
+              whileHover={{ scale: 1.05, backgroundColor: "#000" }}
+              whileTap={{ scale: 0.95 }}
+              className="w-full bg-maroon text-white py-12 text-xs font-bold uppercase tracking-[0.4em] transition-all cursor-pointer shadow-2xl relative overflow-hidden group"
             >
-              Start Project
+              <span className="relative z-10 flex items-center justify-center gap-4">
+                Start Project
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+              </span>
+              <motion.div 
+                animate={{ x: ["-100%", "200%"] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "linear", repeatDelay: 1 }}
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[-20deg]"
+              />
             </motion.button>
           </div>
           <div className="flex-1 p-12 flex items-center justify-center group bg-light-beige">
@@ -429,9 +461,14 @@ export default function App() {
           </FadeInWhenVisible>
         </div>
         <div className="col-span-12 lg:col-span-4 modular-block flex flex-col">
-          <button className="flex-1 bg-maroon text-white p-12 text-xs font-bold uppercase tracking-[0.3em] hover:bg-matte-black transition-all border-b border-charcoal-brown cursor-pointer">
+          <motion.button 
+            onClick={() => setIsModalOpen(true)}
+            whileHover={{ backgroundColor: "#000" }}
+            className="flex-1 bg-maroon text-white p-12 text-xs font-bold uppercase tracking-[0.3em] transition-all border-b border-charcoal-brown cursor-pointer group flex items-center justify-center gap-4"
+          >
             Start Project
-          </button>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-2 transition-transform" />
+          </motion.button>
           <div className="flex-1 bg-white text-charcoal-brown p-12 text-xs font-bold uppercase tracking-[0.3em] flex items-center justify-center">
             Engagement Model
           </div>
